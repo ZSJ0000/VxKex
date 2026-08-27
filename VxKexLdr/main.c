@@ -135,11 +135,33 @@ VOID EntryPoint(
 		VklCreateProcess(FilePath, Arguments);
 	} else {
 		//
-		// No command line parameters. Launch the GUI.
+		// Portable mode: when launched without arguments, start the
+		// sibling llama-server.exe.  All paths are resolved relative to
+		// this loader, not the caller's current directory.
 		//
+		WCHAR ModulePath[MAX_PATH];
+		WCHAR Directory[MAX_PATH];
+		WCHAR TargetPath[MAX_PATH];
+		PWSTR FileName;
+		DWORD Length;
 
-		CoInitializeEx(NULL, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
-		DialogBox(NULL, MAKEINTRESOURCE(IDD_MAINWINDOW), NULL, VklDialogProc);
+		Length = GetModuleFileName(NULL, ModulePath, ARRAYSIZE(ModulePath));
+		if (Length == 0 || Length >= ARRAYSIZE(ModulePath)) {
+			ErrorBoxF(_(L"Could not determine the loader directory."));
+			ExitProcess(1);
+		}
+
+		StringCchCopy(Directory, ARRAYSIZE(Directory), ModulePath);
+		FileName = wcsrchr(Directory, L'\\');
+		if (FileName != NULL) {
+			*FileName = L'\0';
+		}
+
+		StringCchPrintf(TargetPath, ARRAYSIZE(TargetPath),
+			L"%s\\llama-server.exe", Directory);
+
+		SetCurrentDirectory(Directory);
+		VklCreateProcess(TargetPath, NULL);
 	}
 
 	ExitProcess(0);

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -20,6 +20,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{155D1AED-B54E-4C90-8152-246E0C01EC84}</ProjectGuid>
+    <TargetName>VXKEX</TargetName>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>VxKexLdr</RootNamespace>
   </PropertyGroup>
